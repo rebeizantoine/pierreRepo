@@ -9,6 +9,9 @@ import { VoterType } from 'src/app/_models/VoterType';
 import { VoterService } from 'src/app/_services/voter/voter.service';
 import { OrganizationService } from 'src/app/_services/organization/organization.service';
 import { ConfigList } from 'src/app/_models/configList';
+import { lebaneseKadaaMap } from './lebaneseKadaaMap';
+import { lebanesRegionMap } from './lebaneseRegionMap';
+
 
 @Component({
   selector: 'app-voter-list',
@@ -114,10 +117,23 @@ export class VoterListComponent implements OnInit {
       this.voterParams
     );
   }
+  refreshKadaaOptions(){
+    console.log(this.voterParams);
+    this.voterParams.civilIdKadaa = null;
+    this.voterParams.civilIdRegion = null;
+    this.ConfigList.civilIdKadaa = lebaneseKadaaMap[this.voterParams.civilIdMouhavaza];
+    this.ConfigList.civilIdRegion = lebanesRegionMap[this.voterParams.civilIdKadaa];
+  }
+  refreshRegionOptions(){
+    console.log(this.voterParams);
+    this.voterParams.civilIdRegion = null;
+    this.ConfigList.civilIdRegion = lebanesRegionMap[this.voterParams.civilIdKadaa];
+  }
 
   getConfiguration() {
     this.voterService.getConfig().subscribe(next => {
       this.ConfigList = next;
+      console.log(this.ConfigList);
     });
   }
   exportVotersFiltered() {

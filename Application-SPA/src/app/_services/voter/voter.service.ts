@@ -26,6 +26,7 @@ export class VoterService {
       Voter[]
     >();
     let params = new HttpParams();
+    console.log(voterParams);
     if (voterParams) {
       if (voterParams.voterTypeId) {
         params = params.append('voterTypeId', voterParams.voterTypeId);
@@ -79,6 +80,7 @@ export class VoterService {
         );
       }
       if (voterParams.civilIdKadaa) {
+       
         params = params.append('civilIdKadaa', voterParams.civilIdKadaa);
       }
       if (voterParams.civilIdRegion) {
